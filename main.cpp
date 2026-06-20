@@ -66,7 +66,7 @@ void searchProduct() {
 
     for (int i = 0; i < productCount; i++) {
         if (inventory[i].id == searchId) {
-            cout << "Product found:\n";
+            cout << "\nProduct found:\n";
             cout << "ID: " << inventory[i].id << endl;
             cout << "Name: " << inventory[i].name << endl;
             cout << "Quantity: " << inventory[i].quantity << endl;
@@ -76,6 +76,43 @@ void searchProduct() {
     }
 
     cout << "Product not found.\n";
+}
+
+void updateStock() {
+    int updateId;
+    int newQuantity;
+    cout << "Enter Product ID to update stock: ";
+    cin >> updateId;
+
+    for (int i = 0; i < productCount; i++) {
+        if (inventory[i].id == updateId) {
+            cout << "Current Quantity: " << inventory[i].quantity << endl;
+            cout << "Enter New Quantity: ";
+            cin >> newQuantity;
+            inventory[i].quantity = newQuantity;
+            cout << "Stock updated successfully.\n";
+            return;
+        }
+    }
+
+    cout << "Product not found.\n";
+}
+
+void lowStockAlert() {
+    bool found = false;
+    cout << "\nProducts with low stock (quantity < 5):\n";
+    for (int i = 0; i < productCount; i++) {
+        if (inventory[i].quantity < 5) {
+            cout << "ID: " << inventory[i].id
+                 << ", Name: " << inventory[i].name
+                 << ", Quantity: " << inventory[i].quantity << endl;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "No low stock products found.\n";
+    }
 }
 
 int main() {
@@ -103,10 +140,10 @@ int main() {
                 searchProduct();
                 break;
             case 4:
-                cout << "Update Stock feature will be implemented.\n";
+                updateStock();
                 break;
             case 5:
-                cout << "Low Stock Alert feature will be implemented.\n";
+                lowStockAlert();
                 break;
             case 6:
                 cout << "Exiting program...\n";
