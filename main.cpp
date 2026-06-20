@@ -1,5 +1,82 @@
 #include <iostream>
+#include <iomanip>
+#include <cstring>
 using namespace std;
+
+const int MAX_PRODUCTS = 100;
+
+struct Product {
+    int id;
+    char name[50];
+    int quantity;
+    float price;
+};
+
+Product inventory[MAX_PRODUCTS];
+int productCount = 0;
+
+void addProduct() {
+    if (productCount >= MAX_PRODUCTS) {
+        cout << "Inventory is full. Cannot add more products.\n";
+        return;
+    }
+
+    cout << "\nEnter Product ID: ";
+    cin >> inventory[productCount].id;
+    cin.ignore();
+
+    cout << "Enter Product Name: ";
+    cin.getline(inventory[productCount].name, 50);
+
+    cout << "Enter Quantity: ";
+    cin >> inventory[productCount].quantity;
+
+    cout << "Enter Price: ";
+    cin >> inventory[productCount].price;
+
+    productCount++;
+    cout << "Product added successfully.\n";
+}
+
+void viewProducts() {
+    if (productCount == 0) {
+        cout << "No products found in inventory.\n";
+        return;
+    }
+
+    cout << "\n================ Inventory List ================\n";
+    cout << left << setw(10) << "ID"
+         << setw(25) << "Name"
+         << setw(12) << "Quantity"
+         << setw(10) << "Price" << endl;
+    cout << "------------------------------------------------\n";
+
+    for (int i = 0; i < productCount; i++) {
+        cout << left << setw(10) << inventory[i].id
+             << setw(25) << inventory[i].name
+             << setw(12) << inventory[i].quantity
+             << setw(10) << inventory[i].price << endl;
+    }
+}
+
+void searchProduct() {
+    int searchId;
+    cout << "Enter Product ID to search: ";
+    cin >> searchId;
+
+    for (int i = 0; i < productCount; i++) {
+        if (inventory[i].id == searchId) {
+            cout << "Product found:\n";
+            cout << "ID: " << inventory[i].id << endl;
+            cout << "Name: " << inventory[i].name << endl;
+            cout << "Quantity: " << inventory[i].quantity << endl;
+            cout << "Price: " << inventory[i].price << endl;
+            return;
+        }
+    }
+
+    cout << "Product not found.\n";
+}
 
 int main() {
     int choice;
@@ -17,13 +94,13 @@ int main() {
 
         switch (choice) {
             case 1:
-                cout << "Add Product feature will be implemented.\n";
+                addProduct();
                 break;
             case 2:
-                cout << "View Products feature will be implemented.\n";
+                viewProducts();
                 break;
             case 3:
-                cout << "Search Product feature will be implemented.\n";
+                searchProduct();
                 break;
             case 4:
                 cout << "Update Stock feature will be implemented.\n";
