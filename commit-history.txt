@@ -1,0 +1,7 @@
+8a15ad4 (HEAD -> main) Added project README and run instructions
+360bf81 Added Dev C++ ignore file
+759fb48 Added sample inventory data file
+e84509b Added file handling and final inventory features
+af4a821 Added stock update and low stock alert features
+6fab4d7 Added product struct and basic inventory functions
+fbc3679 Initial project setup with main menu
